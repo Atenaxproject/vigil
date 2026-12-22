@@ -10,7 +10,7 @@ name: vigil-watch
 
 on:
   schedule:
-    - cron: '*/30 * * * *' # every 30 minutes
+    - cron: '45 * * * *' # hourly at :45 (lean mode, prompt 90; Vercel crons run hazards at :15)
   workflow_dispatch: {}
 
 permissions:
