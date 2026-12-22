@@ -19,6 +19,8 @@ import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { formatVenezuelaDateKey, formatVenezuelaDateTime, VENEZUELA_TZ_LABEL } from '@/lib/time/venezuela'
 import type { EventCategory, VigilEvent } from '@/types/vigil.types'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const CATEGORY_ICONS: Record<EventCategory, typeof Calendar> = {
   donation_drive: Gift,
@@ -146,14 +148,16 @@ export function EventsCalendar() {
           </div>
           <p className="mt-1 text-[16px] text-vigil-muted">{t('subtitle')}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowForm(true)}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-input bg-vigil-blue px-3 text-[16px] font-medium text-white"
-        >
-          <Plus className="h-4 w-4" />
-          {t('addEvent')}
-        </button>
+        {INTAKE_OPEN ? (
+          <button
+            type="button"
+            onClick={() => setShowForm(true)}
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-input bg-vigil-blue px-3 text-[16px] font-medium text-white"
+          >
+            <Plus className="h-4 w-4" />
+            {t('addEvent')}
+          </button>
+        ) : null}
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -173,6 +177,12 @@ export function EventsCalendar() {
           </button>
         ))}
       </div>
+
+      {!INTAKE_OPEN && (
+        <div className="mt-4">
+          <IntakeClosedNotice />
+        </div>
+      )}
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
@@ -259,14 +269,16 @@ export function EventsCalendar() {
         {!loading && grouped.length === 0 && (
           <div className="rounded-card border border-slate-200 bg-vigil-cloud py-10 text-center">
             <p className="text-[16px] text-vigil-muted">{t('empty')}</p>
-            <button
-              type="button"
-              onClick={() => setShowForm(true)}
-              className="mt-4 inline-flex min-h-[44px] items-center gap-1 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
-            >
-              <Plus className="h-4 w-4" aria-hidden />
-              {t('emptyAction')}
-            </button>
+            {INTAKE_OPEN ? (
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="mt-4 inline-flex min-h-[44px] items-center gap-1 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+                {t('emptyAction')}
+              </button>
+            ) : null}
           </div>
         )}
         {grouped.map(([dateKey, dayEvents]) => (

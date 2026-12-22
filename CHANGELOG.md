@@ -5,6 +5,13 @@ All notable changes to Vigil are documented here. Format loosely follows
 [Conventional Commits](https://www.conventionalcommits.org/) style entries.
 
 
+## [Unreleased] — 2026-12-22 (Venezuela archive, prompt 92)
+
+### Changed
+- **Vigil Venezuela no longer accepts new public records.** A per-deployment `intake.open` switch (Venezuela `false`, Florida `true`). Writes to the 12 new-record API paths answer 410; forms show a bilingual archive notice; lists, search and every existing record stay readable.
+- **Data rights stay open:** removal and contact requests, flags, claims and feedback still work. No data is deleted.
+- Offline-queued submissions answered with 410 are dropped instead of retried. Spec: `docs/build-process/92-archive-intake.md`.
+
 ## [Unreleased] — 2026-12-22 (one codebase per deployment, prompt 91)
 
 ### Changed

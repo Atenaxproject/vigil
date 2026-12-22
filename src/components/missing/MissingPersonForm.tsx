@@ -13,6 +13,8 @@ import { GeoSelect } from '@/components/missing/GeoSelect'
 import { compressImageForUpload } from '@/lib/images/compress-client'
 import { queueSubmission } from '@/lib/offline-queue'
 import { sanitizeText } from '@/lib/security/validate'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 // Message strings are i18n keys under common.validation, translated at render.
 const formSchema = z.object({
@@ -42,7 +44,7 @@ type ValidationKey = (typeof VALIDATION_KEYS)[number]
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
-export function MissingPersonForm() {
+function MissingPersonFormOpen() {
   const t = useTranslations('missing.form')
   const tCommon = useTranslations('common')
   const [submitting, setSubmitting] = useState(false)
@@ -445,4 +447,12 @@ export function MissingPersonForm() {
       </button>
     </form>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export function MissingPersonForm() {
+  if (!INTAKE_OPEN) return (
+    <IntakeClosedNotice />
+  )
+  return <MissingPersonFormOpen />
 }

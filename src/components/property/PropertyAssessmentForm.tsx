@@ -12,6 +12,8 @@ import { GeoSelect } from '@/components/missing/GeoSelect'
 import { compressImageForUpload, MAX_INPUT_BYTES } from '@/lib/images/compress-client'
 import { DANGER_INDICATORS } from '@/lib/property-assessment'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
@@ -22,7 +24,7 @@ interface PropertyAssessmentFormProps {
   nlAssistAvailable?: boolean
 }
 
-export function PropertyAssessmentForm({
+function PropertyAssessmentFormOpen({
   stats,
   nlAssistAvailable = true,
 }: PropertyAssessmentFormProps) {
@@ -320,4 +322,12 @@ export function PropertyAssessmentForm({
       </form>
     </div>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export function PropertyAssessmentForm(props: PropertyAssessmentFormProps) {
+  if (!INTAKE_OPEN) return (
+    <IntakeClosedNotice />
+  )
+  return <PropertyAssessmentFormOpen {...props} />
 }

@@ -7,6 +7,8 @@ import { ArrowLeft, Package, MapPin } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { resolveGeoForRecord } from '@/lib/security/validate'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const ACCEPTS_OPTIONS = [
   { value: 'food', labelKey: 'accepts.food' },
@@ -18,7 +20,7 @@ const ACCEPTS_OPTIONS = [
   { value: 'other', labelKey: 'accepts.other' },
 ] as const
 
-export function CollectionPointForm() {
+function CollectionPointFormOpen() {
   const t = useTranslations('collectionPoint')
   const [submitting, setSubmitting] = useState(false)
   const [lat, setLat] = useState<number | null>(null)
@@ -173,4 +175,12 @@ export function CollectionPointForm() {
       <p className="mt-4 text-[13px] text-vigil-muted">{t('boundsNoteDiaspora')}</p>
     </div>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export function CollectionPointForm() {
+  if (!INTAKE_OPEN) return (
+    <IntakeClosedNotice />
+  )
+  return <CollectionPointFormOpen />
 }

@@ -28,6 +28,8 @@ import type {
   ResourceExchangeType,
 } from '@/types/vigil.types'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const CATEGORY_ICONS: Record<ResourceExchangeCategory, typeof Package> = {
   goods: Package,
@@ -229,15 +231,23 @@ export default function IntercambioPage() {
           <p className="mt-1 text-[16px] text-vigil-muted">{t('subtitle')}</p>
           <p className="mt-2 text-[16px] leading-relaxed text-vigil-body">{t('pageIntro')}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowForm(true)}
-          className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
-        >
-          <Plus className="h-4 w-4" />
-          {t('publish')}
-        </button>
+        {INTAKE_OPEN ? (
+          <button
+            type="button"
+            onClick={() => setShowForm(true)}
+            className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
+          >
+            <Plus className="h-4 w-4" />
+            {t('publish')}
+          </button>
+        ) : null}
       </div>
+
+      {!INTAKE_OPEN && (
+        <div className="mt-4">
+          <IntakeClosedNotice />
+        </div>
+      )}
 
       <div className="mt-6 flex rounded-input border border-slate-200 bg-vigil-cloud p-1">
         {(['offering', 'requesting'] as TabType[]).map((type) => (
@@ -309,13 +319,15 @@ export default function IntercambioPage() {
         {!loading && filtered.length === 0 && Boolean(category !== 'all' || search.trim()) && (
           <div className="py-12 text-center">
             <p className="text-[16px] text-vigil-muted">{t('noResults')}</p>
-            <button
-              type="button"
-              onClick={() => setShowForm(true)}
-              className="mt-3 text-[16px] font-medium text-vigil-blue underline-offset-2 hover:underline"
-            >
-              {t('publish')}
-            </button>
+            {INTAKE_OPEN ? (
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="mt-3 text-[16px] font-medium text-vigil-blue underline-offset-2 hover:underline"
+              >
+                {t('publish')}
+              </button>
+            ) : null}
           </div>
         )}
         {filtered.map((entry) => {

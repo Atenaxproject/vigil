@@ -5,6 +5,7 @@ import { isAdminUser } from '@/lib/supabase/auth'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { updateSession } from '@/lib/supabase/middleware'
 import { checkRateLimit } from '@/lib/security/rate-limit'
+import { INTAKE_CLOSED_MESSAGE, isIntakeBlocked } from '@/lib/intake'
 
 const AI = CRISIS_CONFIG.aiLimits
 
@@ -94,6 +95,13 @@ export async function middleware(request: NextRequest) {
       }
       return NextResponse.redirect(loginUrl)
     }
+  }
+
+  // Prompt 92: archived deployments accept no new public records.
+  if (isIntakeBlocked(pathname, request.method)) {
+    return applySecurityHeaders(
+      NextResponse.json({ error: INTAKE_CLOSED_MESSAGE, code: 'intake_closed' }, { status: 410 })
+    )
   }
 
   // API rate limiting (Upstash when configured; in-memory fallback)
