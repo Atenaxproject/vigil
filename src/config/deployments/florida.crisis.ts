@@ -165,6 +165,9 @@ export const FLORIDA_CRISIS_CONFIG = {
     // habeas data reference) — needs Orlando's review to pick or write the
     // right basis for a Florida deployment.
     dataRightsBasis: "Vigil's data correction and deletion policy (see contact above)",
+    governmentDataHeading: 'Government data sharing (draft).',
+    governmentDataStanceEs:
+      'BORRADOR, pendiente de revisión legal: Vigil no vende ni comparte datos de usuarios con fines comerciales. Los datos pueden compartirse con agencias de manejo de emergencias del condado y del estado únicamente para coordinar la respuesta a desastres, y divulgarse a las fuerzas del orden solo cuando lo exija un proceso legal válido.',
   },
 
   /**
@@ -209,8 +212,12 @@ export const FLORIDA_CRISIS_CONFIG = {
       service_type: 'publico' as const,
       states: ['nacional'] as const,
       verified: true,
-      verified_at: '2026-09-30',
-      source: 'FCC National 911 Program (universally documented)',
+      verified_at: '2026-12-22',
+      // Two independent sources, read 2026-12-22 (AGENTS.md two-source rule):
+      // NHTSA National 911 Program, 911.gov/calling-911 ("In an emergency,
+      // dial 911"); Florida Division of Emergency Management,
+      // floridadisaster.org/contact-us ("please dial 911").
+      source: 'NHTSA National 911 Program (911.gov) + Florida Division of Emergency Management (floridadisaster.org)',
     },
   ] as {
     id: string

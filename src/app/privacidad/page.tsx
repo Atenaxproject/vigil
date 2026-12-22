@@ -116,11 +116,7 @@ export default function PrivacidadPage() {
             </li>
           </ul>
           <p className="text-slate-700 mt-4 p-4 bg-red-50 border border-red-200 rounded font-medium">
-            🔒 COMPROMISO DE NO DIVULGACIÓN GUBERNAMENTAL: Vigil no comparte, vende, entrega ni
-            proporciona acceso a ningún dato de usuario a ninguna agencia gubernamental, incluyendo el
-            gobierno venezolano, a menos que sea requerido por una orden judicial válida de un tribunal
-            de Florida, EE.UU. En tal caso, notificaremos al usuario afectado en la medida en que la ley
-            lo permita.
+            {CRISIS_CONFIG.legal.governmentDataStanceEs}
           </p>
         </section>
 

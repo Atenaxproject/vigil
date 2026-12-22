@@ -261,6 +261,9 @@ export const VENEZUELA_CRISIS_CONFIG = {
     // Same idea for the habeas data / data-rights citation in terms/page.tsx —
     // a VE-specific constitutional citation does not apply elsewhere.
     dataRightsBasis: 'the right of habeas data (Article 28 of the Venezuelan Constitution)',
+    governmentDataHeading: 'No government data sharing.',
+    governmentDataStanceEs:
+      '🔒 COMPROMISO DE NO DIVULGACIÓN GUBERNAMENTAL: Vigil no comparte, vende, entrega ni proporciona acceso a ningún dato de usuario a ninguna agencia gubernamental, incluyendo el gobierno venezolano, a menos que sea requerido por una orden judicial válida de un tribunal de Florida, EE.UU. En tal caso, notificaremos al usuario afectado en la medida en que la ley lo permita.',
   },
 
   /**

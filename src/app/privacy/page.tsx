@@ -27,7 +27,8 @@ export default function PrivacyPage() {
             Vigil&apos;s internal contact request system.
           </li>
           <li>
-            <strong>No government data sharing.</strong> {CRISIS_CONFIG.legal.governmentDataStance}
+            <strong>{CRISIS_CONFIG.legal.governmentDataHeading}</strong>{' '}
+            {CRISIS_CONFIG.legal.governmentDataStance}
           </li>
           <li>
             IP addresses are stored as hashed values only. Photos and records follow a defined retention
