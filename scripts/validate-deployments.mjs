@@ -34,9 +34,20 @@ console.log('validate-deployments')
 
 const crisis = loadTsExport('src/config/crisis.config.ts', 'CRISIS_CONFIG')
 if (crisis) {
+  // Prompt 91: crisis.config.ts selects a deployment by NEXT_PUBLIC_VIGIL_DEPLOYMENT.
+  if (!crisis.includes('NEXT_PUBLIC_VIGIL_DEPLOYMENT')) fail('crisis.config does not select by NEXT_PUBLIC_VIGIL_DEPLOYMENT')
+  else ok('crisis.config selects by NEXT_PUBLIC_VIGIL_DEPLOYMENT')
+}
+for (const [id, exportName] of [
+  ['venezuela', 'VENEZUELA_CRISIS_CONFIG'],
+  ['florida', 'FLORIDA_CRISIS_CONFIG'],
+]) {
+  const rel = `src/config/deployments/${id}.crisis.ts`
+  const src = loadTsExport(rel, exportName)
+  if (!src) continue
   for (const key of ['country', 'mapBounds', 'emergency', 'siteUrl', 'supportedLangs']) {
-    if (!crisis.includes(key)) fail(`crisis.config missing ${key}`)
-    else ok(`crisis.config has ${key}`)
+    if (!src.includes(key)) fail(`${id}.crisis missing ${key}`)
+    else ok(`${id}.crisis has ${key}`)
   }
 }
 

@@ -38,6 +38,13 @@ overnight build.
 - [ ] Emergency numbers verified (911 + county EM contacts per covered county)
 - [ ] Flood-relevant USGS gauge site list chosen (~15 sites, not statewide dump)
 - [ ] NWS storm-surge products: US coastline only — OK for Florida, keep enabled
+- [ ] Home map shows Florida hazards: `src/app/page.tsx` fetches only seismic
+      data and `HomeMapSection.tsx` never passes `nwsAlerts`, `nhcStorms` or
+      `waterGauges` to `CrisisMap`, so the hurricane layers stay empty even
+      when the selected Florida config lists those feeds (found in review of
+      PR #115, prompt 91)
+- [ ] Florida privacy stance (EN `governmentDataStance` and ES
+      `governmentDataStanceEs`) is a DRAFT — human and legal review before launch
 
 ## Mexico Pacific (hurricane) — `mexico-pacific.config.ts`
 

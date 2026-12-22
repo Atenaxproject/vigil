@@ -6,6 +6,8 @@
 // CF-IPCountry header does NOT exist here. Use Vercel's x-vercel-ip-country /
 // x-vercel-ip-country-region headers (all plans, coarse by design).
 
+import { ACTIVE_DEPLOYMENT_ID } from '@/config/crisis.config'
+
 export type DeploymentStatus = 'live' | 'prebuilt'
 
 export interface VigilDeployment {
@@ -17,7 +19,9 @@ export interface VigilDeployment {
   status: DeploymentStatus
 }
 
-export const CURRENT_DEPLOYMENT_ID = 'venezuela'
+// Prompt 91: follows NEXT_PUBLIC_VIGIL_DEPLOYMENT (unset = venezuela), so the
+// "you may want another region" suggestion is right on every deployment.
+export const CURRENT_DEPLOYMENT_ID: string = ACTIVE_DEPLOYMENT_ID
 
 export const DEPLOYMENTS: VigilDeployment[] = [
   {
