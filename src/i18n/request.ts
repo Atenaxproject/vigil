@@ -6,7 +6,7 @@ export default getRequestConfig(async () => {
   const cookieStore = await cookies()
   const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value as SupportedLang | undefined
   const locale =
-    cookieLocale && CRISIS_CONFIG.supportedLangs.includes(cookieLocale)
+    cookieLocale && (CRISIS_CONFIG.supportedLangs as readonly string[]).includes(cookieLocale)
       ? cookieLocale
       : CRISIS_CONFIG.defaultLang
 

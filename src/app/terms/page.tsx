@@ -87,7 +87,11 @@ export default function TermsPage() {
         </div>
 
         <div className="p-4 bg-blue-50 border border-blue-200 rounded">
-          <p className="font-medium text-slate-800 mb-2">Also available in Spanish</p>
+          <p className="font-medium text-slate-800 mb-2">
+            {CRISIS_CONFIG.defaultLang === 'es'
+              ? 'Full terms available in Spanish'
+              : 'Also available in Spanish'}
+          </p>
           <p className="text-slate-700 mb-4">
             {CRISIS_CONFIG.defaultLang === 'es'
               ? 'The authoritative terms of use are published in Spanish, the primary language of this deployment.'

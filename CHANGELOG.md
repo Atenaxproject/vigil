@@ -5,6 +5,13 @@ All notable changes to Vigil are documented here. Format loosely follows
 [Conventional Commits](https://www.conventionalcommits.org/) style entries.
 
 
+## [Unreleased] — 2026-12-22 (one codebase per deployment, prompt 91)
+
+### Changed
+- **Each deployment picks its country with one setting.** `NEXT_PUBLIC_VIGIL_DEPLOYMENT` selects the crisis config at build time (`venezuela` by default, or `florida`); an unknown value fails the build. Venezuela and Florida content now live in `src/config/deployments/*.crisis.ts`.
+- **Titles, nav subtitle, OG locale and legal text come from the selected config** (cherry-picked from `deploy/florida-v2`). Venezuela pages render the same text as before.
+- `CURRENT_DEPLOYMENT_ID` follows the setting. Spec: `docs/build-process/91-deployment-select.md`.
+
 ## [Unreleased] — 2026-12-22 (lean mode, prompt 90)
 
 ### Changed
