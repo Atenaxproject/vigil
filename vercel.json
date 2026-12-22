@@ -1,10 +1,6 @@
 {
   "crons": [
     {
-      "path": "/api/cron/dedup",
-      "schedule": "0 8 * * *"
-    },
-    {
       "path": "/api/cron/coverage-decay",
       "schedule": "0 7 * * *"
     },
@@ -13,24 +9,16 @@
       "schedule": "0 2 * * *"
     },
     {
-      "path": "/api/admin/sync-dtv-centers",
-      "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/admin/sync-cav-centers",
-      "schedule": "0 6 * * 1"
-    },
-    {
       "path": "/api/cron/hazards?shard=eq",
-      "schedule": "15,45 * * * *"
+      "schedule": "15 * * * *"
     },
     {
       "path": "/api/cron/hazards?shard=weather",
-      "schedule": "15,45 * * * *"
+      "schedule": "15 * * * *"
     },
     {
       "path": "/api/cron/hazards?shard=land",
-      "schedule": "15,45 * * * *"
+      "schedule": "15 * * * *"
     }
   ]
 }

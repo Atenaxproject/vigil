@@ -90,7 +90,7 @@ One config file change redeploys the whole platform for **any country, any disas
 - Live Q&A assistant: answers questions using real database data, never invents
 - Natural language intake: describe a person in plain text, Claude structures it
 - Photo-assisted search via vision text descriptions (no Vigil-side biometrics)
-- Hourly duplicate detection (Claude Haiku cron)
+- Duplicate detection (Claude Haiku), run on demand in lean mode (see `docs/build-process/90-lean-mode.md`)
 
 ---
 
@@ -212,7 +212,7 @@ See the [Privacy Policy](https://vigil.youthewave.org/privacidad) and [Terms](ht
 - **Feedback system** — floating widget, admin-only access
 - **8-language interface** — ES/EN handcrafted, PT/FR/IT/ZH/DE/RU generated
 - **PWA** — 2G-optimized, offline form queue, iOS/Android install support
-- **Hourly duplicate detection** — Claude Haiku cron, flags to moderation queue
+- **Duplicate detection** — Claude Haiku, flags to moderation queue; on demand while Vigil runs in lean mode
 - **AI cost circuit breaker** — honest degrade/halt when spend proxies trip
 - **Durable rate limits** — Upstash Redis when configured; in-memory fail-open otherwise
 - **PFIF 1.4 endpoint** — `/api/pfif`, Google Person Finder compatible

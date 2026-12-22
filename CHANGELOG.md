@@ -5,6 +5,13 @@ All notable changes to Vigil are documented here. Format loosely follows
 [Conventional Commits](https://www.conventionalcommits.org/) style entries.
 
 
+## [Unreleased] — 2026-12-22 (lean mode, prompt 90)
+
+### Changed
+- **Lean mode while Vigil serves as an open demo.** Scheduled AI duplicate detection and the DTV/CAV partner-center imports no longer run on a schedule; their endpoints remain for on-demand runs.
+- **Hazard feeds stay automatic, hourly.** Vercel runs the three hazard shards at :15; the `vigil-watch` workflow runs the watch scan and shards at :45 (was every 30 minutes on both).
+- README notes duplicate detection is on demand in lean mode. Spec: `docs/build-process/90-lean-mode.md`.
+
 ## [Unreleased] — 2026-12-22 (security sweep)
 
 ### Security
