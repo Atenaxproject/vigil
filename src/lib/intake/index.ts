@@ -18,6 +18,7 @@ export const CLOSED_INTAKE_PATHS: ReadonlySet<string> = new Set([
   '/api/community-wall/submit',
   '/api/property-assessments/submit',
   '/api/connectivity/submit',
+  '/api/servicios',
 ])
 
 const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH'])

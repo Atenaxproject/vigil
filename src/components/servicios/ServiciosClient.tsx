@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Zap, Droplet, Fuel, Cylinder, Signal, type LucideIcon } from 'lucide-react'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const ZONES = [
   'La Guaira',
@@ -172,62 +174,68 @@ export function ServiciosClient() {
         })}
       </div>
 
-      <section className="mt-8">
-        <h2 className="text-[17px] font-semibold text-vigil-ink">{t('reportTitle')}</h2>
-        <p className="mt-1 text-[13px] text-vigil-muted">{t('reportHint')}</p>
-
-        {step === 'idle' && (
-          <button
-            type="button"
-            onClick={() => setStep('service')}
-            className="mt-3 min-h-[44px] w-full rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
-          >
-            {t('reportCta')}
-          </button>
-        )}
-
-        {step === 'service' && (
-          <div className="mt-3 grid gap-2">
-            {SERVICES.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => {
-                  setPickedService(s.id)
-                  setStep('status')
-                }}
-                className="flex min-h-[44px] items-center gap-2 rounded-input border border-slate-200 bg-white px-4 text-left text-[16px]"
-              >
-                <s.icon className="h-5 w-5 shrink-0 text-vigil-blue" aria-hidden />
-                {locale === 'en' ? s.label_en : s.label_es}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {step === 'status' && (
-          <div className="mt-3 grid gap-2">
-            {STATUSES.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                disabled={submitting}
-                onClick={() => void submitStatus(s.id)}
-                className="min-h-[44px] rounded-input border border-slate-200 bg-white px-4 text-left text-[16px] disabled:opacity-50"
-              >
-                {locale === 'en' ? s.label_en : s.label_es}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {step === 'done' && (
-          <p className="mt-3 rounded-card border border-status-alive/30 bg-status-alive-bg p-3 text-[16px] text-status-alive">
-            {t('thanks')}
-          </p>
-        )}
-        {error && <p className="mt-2 text-[13px] text-status-missing">{error}</p>}
-      </section>
+      {INTAKE_OPEN ? (
+        <section className="mt-8">
+          <h2 className="text-[17px] font-semibold text-vigil-ink">{t('reportTitle')}</h2>
+          <p className="mt-1 text-[13px] text-vigil-muted">{t('reportHint')}</p>
+  
+          {step === 'idle' && (
+            <button
+              type="button"
+              onClick={() => setStep('service')}
+              className="mt-3 min-h-[44px] w-full rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white"
+            >
+              {t('reportCta')}
+            </button>
+          )}
+  
+          {step === 'service' && (
+            <div className="mt-3 grid gap-2">
+              {SERVICES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setPickedService(s.id)
+                    setStep('status')
+                  }}
+                  className="flex min-h-[44px] items-center gap-2 rounded-input border border-slate-200 bg-white px-4 text-left text-[16px]"
+                >
+                  <s.icon className="h-5 w-5 shrink-0 text-vigil-blue" aria-hidden />
+                  {locale === 'en' ? s.label_en : s.label_es}
+                </button>
+              ))}
+            </div>
+          )}
+  
+          {step === 'status' && (
+            <div className="mt-3 grid gap-2">
+              {STATUSES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => void submitStatus(s.id)}
+                  className="min-h-[44px] rounded-input border border-slate-200 bg-white px-4 text-left text-[16px] disabled:opacity-50"
+                >
+                  {locale === 'en' ? s.label_en : s.label_es}
+                </button>
+              ))}
+            </div>
+          )}
+  
+          {step === 'done' && (
+            <p className="mt-3 rounded-card border border-status-alive/30 bg-status-alive-bg p-3 text-[16px] text-status-alive">
+              {t('thanks')}
+            </p>
+          )}
+          {error && <p className="mt-2 text-[13px] text-status-missing">{error}</p>}
+        </section>
+      ) : (
+        <div className="mt-8">
+          <IntakeClosedNotice />
+        </div>
+      )}
     </div>
   )
 }
