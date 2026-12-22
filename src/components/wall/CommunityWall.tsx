@@ -12,6 +12,8 @@ import { FlagButton } from '@/components/ui/FlagButton'
 import { UnverifiedBadge } from '@/components/ui/UnverifiedBadge'
 import { cn } from '@/lib/utils'
 import type { CommunityWallCategory, CommunityWallMessage } from '@/types/vigil.types'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const CATEGORY_STYLES: Record<CommunityWallCategory, string> = {
   aviso: 'bg-amber-50 text-amber-800 border-amber-200',
@@ -147,14 +149,20 @@ export function CommunityWall() {
         <p className="text-[13px] text-vigil-muted">{t('unverifiedNote')}</p>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setShowForm((v) => !v)}
-        className="mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white sm:w-auto"
-      >
-        <MessageSquare className="h-4 w-4" aria-hidden />
-        {t('writeMessage')}
-      </button>
+      {INTAKE_OPEN ? (
+        <button
+          type="button"
+          onClick={() => setShowForm((v) => !v)}
+          className="mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-input bg-vigil-blue px-4 text-[16px] font-medium text-white sm:w-auto"
+        >
+          <MessageSquare className="h-4 w-4" aria-hidden />
+          {t('writeMessage')}
+        </button>
+      ) : (
+        <div className="mt-6">
+          <IntakeClosedNotice />
+        </div>
+      )}
 
       {showForm && (
         <form onSubmit={handleSubmit} className="mt-4 rounded-card border border-slate-200 bg-white p-4">

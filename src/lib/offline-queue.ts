@@ -33,7 +33,11 @@ async function submitQueuedItem(type: OfflineSubmissionType, payload: unknown) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   })
+  // Prompt 92: an archived deployment answers 410; drop the item instead of
+  // retrying forever.
+  if (res.status === 410) return 'dropped' as const
   if (!res.ok) throw new Error(`Failed to submit ${type}`)
+  return 'sent' as const
 }
 
 export async function flushQueue() {
@@ -46,8 +50,8 @@ export async function flushQueue() {
 
   for (const item of queue) {
     try {
-      await submitQueuedItem(item.type, item.payload)
-      flushed++
+      const outcome = await submitQueuedItem(item.type, item.payload)
+      if (outcome === 'sent') flushed++
     } catch {
       remaining.push(item)
     }

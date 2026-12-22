@@ -143,6 +143,14 @@ export const FLORIDA_CRISIS_CONFIG = {
     photoPurgeWithRecord: true,
   },
 
+  /** Prompt 92: public intake (see venezuela.crisis.ts). */
+  intake: {
+    open: true as boolean,
+    closedSince: null as string | null,
+    demoUrl: null as string | null,
+    projectUrl: 'https://github.com/Atenaxproject/vigil',
+  },
+
   legal: {
     operator: 'Bbluestudios™ LLC',
     operatorLocation: 'Greenacres, Florida, USA',

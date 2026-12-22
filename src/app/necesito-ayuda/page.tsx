@@ -10,6 +10,8 @@ import toast from 'react-hot-toast'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
 import { queueSubmission } from '@/lib/offline-queue'
 import { PinDropMap } from '@/components/map/PinDropMap'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const schema = z.object({
   type: z.enum(['need', 'resource']),
@@ -24,7 +26,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
-export default function NecesitoAyudaPage() {
+function NecesitoAyudaPageOpen() {
   const t = useTranslations('map')
   const [submitting, setSubmitting] = useState(false)
 
@@ -156,4 +158,14 @@ export default function NecesitoAyudaPage() {
       </button>
     </form>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export default function NecesitoAyudaPage() {
+  if (!INTAKE_OPEN) return (
+    <main className="mx-auto max-w-xl p-4">
+      <IntakeClosedNotice />
+    </main>
+  )
+  return <NecesitoAyudaPageOpen />
 }

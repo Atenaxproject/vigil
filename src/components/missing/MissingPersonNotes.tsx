@@ -8,6 +8,7 @@ import toast from 'react-hot-toast'
 import { createClient } from '@/lib/supabase/client'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
 
 export type NoteType = 'sighting' | 'status_update' | 'encouragement' | 'correction'
 
@@ -121,13 +122,15 @@ export function MissingPersonNotes({ personId }: MissingPersonNotesProps) {
     <section className="mt-8 border-t border-slate-200 pt-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-display text-[20px] font-semibold text-vigil-ink">{t('title')}</h2>
-        <button
-          type="button"
-          onClick={() => setShowForm((v) => !v)}
-          className="rounded-input bg-vigil-blue px-3 py-1.5 text-[13px] font-medium text-white"
-        >
-          {t('addUpdate')}
-        </button>
+        {INTAKE_OPEN ? (
+          <button
+            type="button"
+            onClick={() => setShowForm((v) => !v)}
+            className="rounded-input bg-vigil-blue px-3 py-1.5 text-[13px] font-medium text-white"
+          >
+            {t('addUpdate')}
+          </button>
+        ) : null}
       </div>
 
       {showForm && (

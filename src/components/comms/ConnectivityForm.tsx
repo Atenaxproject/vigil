@@ -8,11 +8,13 @@ import toast from 'react-hot-toast'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
 import { isWithinBounds } from '@/lib/security/validate'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const CONNECTIVITY_TYPES = ['starlink', 'cell', 'wifi'] as const
 const ACCESS_LEVELS = ['public', 'rescue_only', 'ngo_only'] as const
 
-export function ConnectivityForm() {
+function ConnectivityFormOpen() {
   const t = useTranslations('connectivity')
   const [submitting, setSubmitting] = useState(false)
   const [lat, setLat] = useState<number | null>(null)
@@ -176,4 +178,12 @@ export function ConnectivityForm() {
       </p>
     </div>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export function ConnectivityForm() {
+  if (!INTAKE_OPEN) return (
+    <IntakeClosedNotice />
+  )
+  return <ConnectivityFormOpen />
 }

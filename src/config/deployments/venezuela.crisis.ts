@@ -241,6 +241,19 @@ export const VENEZUELA_CRISIS_CONFIG = {
     photoPurgeWithRecord: true,
   },
 
+  /**
+   * Prompt 92: public intake. Venezuela's live-use period ended; the director
+   * chose (Dec 22, 2026) to close new reports. Search and existing records stay
+   * readable; removal, contact, flag and feedback requests stay open. Nothing
+   * is deleted by closing intake.
+   */
+  intake: {
+    open: false as boolean,
+    closedSince: '2026-12-22',
+    demoUrl: null as string | null,
+    projectUrl: 'https://github.com/Atenaxproject/vigil',
+  },
+
   legal: {
     operator: 'Bbluestudios™ LLC',
     operatorLocation: 'Greenacres, Florida, USA',

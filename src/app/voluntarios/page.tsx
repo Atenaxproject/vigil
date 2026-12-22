@@ -8,6 +8,8 @@ import { createClient } from '@/lib/supabase/client'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import type { Availability, PublicVolunteer, VolunteerSkill } from '@/types/vigil.types'
 import { cn } from '@/lib/utils'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 const SKILLS: VolunteerSkill[] = [
   'medical',
@@ -300,141 +302,147 @@ export default function VoluntariosPage() {
       )}
 
       {tab === 'register' && (
-        <form onSubmit={handleRegister} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="name" className="text-[13px] font-medium">
-              {tf('name')} *
-            </label>
-            <input id="name" name="name" required className={inputClass} />
-          </div>
-          <div>
-            <span className="text-[13px] font-medium">{tf('skills')} *</span>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {SKILLS.map((skill) => (
-                <label key={skill} className="flex items-center gap-1 text-[13px]">
-                  <input type="checkbox" name="skills" value={skill} className="rounded" />
-                  {t(`skills.${skill}`)}
-                </label>
-              ))}
+        INTAKE_OPEN ? (
+          <form onSubmit={handleRegister} className="mt-6 space-y-4">
+            <div>
+              <label htmlFor="name" className="text-[13px] font-medium">
+                {tf('name')} *
+              </label>
+              <input id="name" name="name" required className={inputClass} />
             </div>
-          </div>
-          <div>
-            <label htmlFor="languages" className="text-[13px] font-medium">
-              {tf('languages')} *
-            </label>
-            <input
-              id="languages"
-              name="languages"
-              required
-              placeholder="es, en, pt"
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="location" className="text-[13px] font-medium">
-              {tf('location')} *
-            </label>
-            <input id="location" name="location" required className={inputClass} />
-          </div>
-          <div>
-            <label htmlFor="availability" className="text-[13px] font-medium">
-              {tf('availability')} *
-            </label>
-            <select id="availability" name="availability" required className={inputClass}>
-              {(['immediate', 'this_week', 'remote_only', 'on_request'] as Availability[]).map(
-                (a) => (
-                  <option key={a} value={a}>
-                    {t(`availability.${a}`)}
-                  </option>
-                )
-              )}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="specialization" className="text-[13px] font-medium">
-              {tf('specialization')}
-            </label>
-            <textarea
-              id="specialization"
-              name="specialization"
-              maxLength={200}
-              rows={3}
-              className={inputClass}
-              placeholder={tf('specializationPlaceholder')}
-            />
-          </div>
-          <div>
-            <span className="text-[13px] font-medium">{tf('equipment')}</span>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {EQUIPMENT_OPTIONS.map((eq) => (
-                <label key={eq} className="flex items-center gap-1 text-[13px]">
-                  <input type="checkbox" name="equipment" value={eq} className="rounded" />
-                  {tf(`equipmentOptions.${eq}`)}
-                </label>
-              ))}
+            <div>
+              <span className="text-[13px] font-medium">{tf('skills')} *</span>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {SKILLS.map((skill) => (
+                  <label key={skill} className="flex items-center gap-1 text-[13px]">
+                    <input type="checkbox" name="skills" value={skill} className="rounded" />
+                    {t(`skills.${skill}`)}
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
-          <label className="flex items-center gap-2 text-[16px]">
-            <input type="checkbox" name="remote_available" className="rounded" />
-            {tf('remoteAvailable')}
-          </label>
-          <div>
-            <label htmlFor="verification_url" className="text-[13px] font-medium">
-              {tf('verificationUrl')}
+            <div>
+              <label htmlFor="languages" className="text-[13px] font-medium">
+                {tf('languages')} *
+              </label>
+              <input
+                id="languages"
+                name="languages"
+                required
+                placeholder="es, en, pt"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="location" className="text-[13px] font-medium">
+                {tf('location')} *
+              </label>
+              <input id="location" name="location" required className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="availability" className="text-[13px] font-medium">
+                {tf('availability')} *
+              </label>
+              <select id="availability" name="availability" required className={inputClass}>
+                {(['immediate', 'this_week', 'remote_only', 'on_request'] as Availability[]).map(
+                  (a) => (
+                    <option key={a} value={a}>
+                      {t(`availability.${a}`)}
+                    </option>
+                  )
+                )}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="specialization" className="text-[13px] font-medium">
+                {tf('specialization')}
+              </label>
+              <textarea
+                id="specialization"
+                name="specialization"
+                maxLength={200}
+                rows={3}
+                className={inputClass}
+                placeholder={tf('specializationPlaceholder')}
+              />
+            </div>
+            <div>
+              <span className="text-[13px] font-medium">{tf('equipment')}</span>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {EQUIPMENT_OPTIONS.map((eq) => (
+                  <label key={eq} className="flex items-center gap-1 text-[13px]">
+                    <input type="checkbox" name="equipment" value={eq} className="rounded" />
+                    {tf(`equipmentOptions.${eq}`)}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <label className="flex items-center gap-2 text-[16px]">
+              <input type="checkbox" name="remote_available" className="rounded" />
+              {tf('remoteAvailable')}
             </label>
-            <input id="verification_url" name="verification_url" type="url" className={inputClass} />
-          </div>
-          <div>
-            <label htmlFor="credential_note" className="text-[13px] font-medium">
-              {tf('credentialNote')}
+            <div>
+              <label htmlFor="verification_url" className="text-[13px] font-medium">
+                {tf('verificationUrl')}
+              </label>
+              <input id="verification_url" name="verification_url" type="url" className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="credential_note" className="text-[13px] font-medium">
+                {tf('credentialNote')}
+              </label>
+              <input
+                id="credential_note"
+                name="credential_note"
+                maxLength={300}
+                placeholder={tf('credentialNotePlaceholder')}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className="text-[13px] font-medium">
+                {tf('phone')}
+              </label>
+              <input id="phone" name="phone" className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="whatsapp" className="text-[13px] font-medium">
+                {tf('whatsapp')}
+              </label>
+              <input id="whatsapp" name="whatsapp" className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="email" className="text-[13px] font-medium">
+                {tf('email')}
+              </label>
+              <input id="email" name="email" type="email" className={inputClass} />
+            </div>
+            <label className="flex items-center gap-2 text-[16px]">
+              <input type="checkbox" name="public_display" defaultChecked className="rounded" />
+              {tf('publicDisplay')}
             </label>
-            <input
-              id="credential_note"
-              name="credential_note"
-              maxLength={300}
-              placeholder={tf('credentialNotePlaceholder')}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="phone" className="text-[13px] font-medium">
-              {tf('phone')}
+            <p className="flex items-start gap-2 rounded-input bg-status-unverified-bg p-3 text-[13px] text-amber-900">
+              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              {tf('privacyNote')}
+            </p>
+            {/* Age attestation (76 §9): volunteers must be adults. Required gate. */}
+            <label className="flex items-start gap-2 text-[16px]">
+              <input type="checkbox" name="age_attestation" required className="mt-1 rounded" />
+              {tf('ageAttestation')}
             </label>
-            <input id="phone" name="phone" className={inputClass} />
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full min-h-[44px] rounded-input bg-vigil-blue text-white disabled:opacity-60"
+            >
+              {submitting ? tf('submitting') : tf('submit')}
+            </button>
+          </form>
+        ) : (
+          <div className="mt-6">
+            <IntakeClosedNotice />
           </div>
-          <div>
-            <label htmlFor="whatsapp" className="text-[13px] font-medium">
-              {tf('whatsapp')}
-            </label>
-            <input id="whatsapp" name="whatsapp" className={inputClass} />
-          </div>
-          <div>
-            <label htmlFor="email" className="text-[13px] font-medium">
-              {tf('email')}
-            </label>
-            <input id="email" name="email" type="email" className={inputClass} />
-          </div>
-          <label className="flex items-center gap-2 text-[16px]">
-            <input type="checkbox" name="public_display" defaultChecked className="rounded" />
-            {tf('publicDisplay')}
-          </label>
-          <p className="flex items-start gap-2 rounded-input bg-status-unverified-bg p-3 text-[13px] text-amber-900">
-            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            {tf('privacyNote')}
-          </p>
-          {/* Age attestation (76 §9): volunteers must be adults. Required gate. */}
-          <label className="flex items-start gap-2 text-[16px]">
-            <input type="checkbox" name="age_attestation" required className="mt-1 rounded" />
-            {tf('ageAttestation')}
-          </label>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full min-h-[44px] rounded-input bg-vigil-blue text-white disabled:opacity-60"
-          >
-            {submitting ? tf('submitting') : tf('submit')}
-          </button>
-        </form>
+        )
       )}
 
       {contactVolunteer && (

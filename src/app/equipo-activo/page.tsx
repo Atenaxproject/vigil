@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
 import toast from 'react-hot-toast'
 import type { RescuerPresenceType } from '@/types/vigil.types'
+import { INTAKE_OPEN } from '@/lib/intake'
+import { IntakeClosedNotice } from '@/components/archive/IntakeClosedNotice'
 
 interface ActivePresence {
   id: string
@@ -13,7 +15,7 @@ interface ActivePresence {
   last_checkin: string
 }
 
-export default function EquipoActivoPage() {
+function EquipoActivoPageOpen() {
   const t = useTranslations('rescuer')
   const [displayName, setDisplayName] = useState('')
   const [teamOrOrg, setTeamOrOrg] = useState('')
@@ -228,4 +230,14 @@ export default function EquipoActivoPage() {
       </button>
     </div>
   )
+}
+
+// Prompt 92: archived deployments show a notice instead of this form.
+export default function EquipoActivoPage() {
+  if (!INTAKE_OPEN) return (
+    <main className="mx-auto max-w-xl p-4">
+      <IntakeClosedNotice />
+    </main>
+  )
+  return <EquipoActivoPageOpen />
 }
