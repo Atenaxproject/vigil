@@ -5,6 +5,17 @@ All notable changes to Vigil are documented here. Format loosely follows
 [Conventional Commits](https://www.conventionalcommits.org/) style entries.
 
 
+## [Unreleased] — 2026-12-22 (security sweep)
+
+### Security
+- **Clears all 17 open Dependabot alerts** (3 critical, 5 high). `npm audit` reports 0 vulnerabilities after this change.
+- **`vitest` 3.2.6 → 4.1.12** (dev only). Removes `tinypool` (critical RCE advisories) and patches `@vitest/mocker`.
+- **Overrides raised:** `postcss` 8.5.18 → 8.5.35 (also the direct devDependency), `minimatch` ^10.2.5 → ^11.0.22, new `semver` ^7.8.6.
+- **Lockfile refreshed** through `npm audit fix`: `zod` 4.6.7, `vite` 8.4.5 (via vitest), `nanoid`, `cross-spawn`, `terser` patched.
+
+### Verified locally
+- `npm ci` (npm 10), `tsc --noEmit`, `npm run lint`, sanitize/feeds/rate-limit/deployment guards, `npm test` (60/60) and `npm run build` all pass.
+
 ## [Unreleased] — 2026-09-30 (branch protection + Dependabot auto-merge)
 
 ### Added
