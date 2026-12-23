@@ -1,3 +1,5 @@
+import { DEMO_MODE } from '@/lib/demo/mode'
+
 const QUEUE_KEY = 'vigil-offline-queue'
 
 export type OfflineSubmissionType = 'missing-person' | 'map-marker'
@@ -10,6 +12,9 @@ export interface QueuedSubmission {
 
 export function queueSubmission(type: OfflineSubmissionType, payload: unknown) {
   if (typeof window === 'undefined') return
+  // Prompt 93: the demo promises nothing is saved, so it never keeps an
+  // offline copy of what a visitor typed on the device.
+  if (DEMO_MODE) return
   const queue: QueuedSubmission[] = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]')
   queue.push({ type, payload, queuedAt: Date.now() })
   localStorage.setItem(QUEUE_KEY, JSON.stringify(queue))

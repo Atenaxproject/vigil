@@ -57,4 +57,17 @@ describe('demo query builder', () => {
     expect((await db.auth.signInWithOtp()).error).not.toBeNull()
     expect(db.channel().on().subscribe()).toBeTruthy()
   })
+
+  it('seeds what the public pages filter on', async () => {
+    const db = createDemoClient(buildDemoStore())
+    const ev = await db.from('public_events').select('*').eq('region_scope', 'venezuela').gte('starts_at', new Date().toISOString())
+    expect((ev.data as unknown[]).length).toBe(3)
+    const orgs = await db.from('organizations').select('*').eq('approved_by_admin', true).eq('active', true).eq('region_scope', 'venezuela')
+    expect((orgs.data as unknown[]).length).toBeGreaterThan(0)
+    const rx = await db.from('public_resource_exchange').select('*').eq('status', 'active').eq('region_scope', 'venezuela')
+    expect((rx.data as unknown[]).length).toBe(3)
+    const since = new Date(Date.now() - 6 * 3600_000).toISOString()
+    const sr = await db.from('service_reports').select('*').eq('zone_id', 'Miranda').eq('service_type', 'agua').gte('reported_at', since)
+    expect((sr.data as unknown[]).length).toBeGreaterThanOrEqual(3)
+  })
 })

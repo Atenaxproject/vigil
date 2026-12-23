@@ -144,6 +144,7 @@ function organizations(): Row[] {
     location_label: P[i].label,
     verified: true,
     active: true,
+    approved_by_admin: true,
     region_scope: i === 4 ? 'usa_diaspora' : 'venezuela',
     created_at: ago(200),
   }))
@@ -187,6 +188,7 @@ function events(): Row[] {
     organizer_name: 'Organización de ejemplo',
     verified: true,
     status: 'approved',
+    region_scope: 'venezuela',
     created_at: ago(30 + i),
   }))
 }
@@ -240,6 +242,7 @@ function exchange(): Row[] {
     updated_at: ago(4),
     lat: P[i].lat,
     lng: P[i].lng,
+    region_scope: 'venezuela',
     contact_method: 'vigil',
     contact_value: null,
     flagged: false,
@@ -280,6 +283,8 @@ function rescuers(): Row[] {
 }
 
 function serviceReports(): Row[] {
+  // /api/servicios needs at least 3 reports per zone and service within 6 h
+  // before it shows a status, so each pair gets three recent reports.
   const zones = ['La Guaira', 'Distrito Capital', 'Miranda', 'Carabobo', 'Aragua', 'Zulia']
   const services = ['electricidad', 'agua', 'gasolina', 'gas', 'senal']
   const statuses = ['disponible', 'intermitente', 'sin_servicio']
@@ -287,15 +292,18 @@ function serviceReports(): Row[] {
   let n = 0
   zones.forEach((zone_id, zi) =>
     services.forEach((service_type, si) => {
-      n += 1
-      rows.push({
-        id: id(n, 10),
-        zone_id,
-        service_type,
-        status: statuses[(zi + si) % 3],
-        reported_at: ago(1 + ((zi * 5 + si) % 20)),
-        reporter_hash: 'demo',
-      })
+      const status = statuses[(zi + si) % 3]
+      for (let k = 0; k < 3; k++) {
+        n += 1
+        rows.push({
+          id: id(n, 10),
+          zone_id,
+          service_type,
+          status,
+          reported_at: ago(0.5 + k + ((zi + si) % 2)),
+          reporter_hash: 'demo',
+        })
+      }
     })
   )
   return rows
