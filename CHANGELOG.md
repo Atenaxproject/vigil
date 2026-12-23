@@ -5,6 +5,11 @@ All notable changes to Vigil are documented here. Format loosely follows
 [Conventional Commits](https://www.conventionalcommits.org/) style entries.
 
 
+## [Unreleased] — 2026-12-23 (demo mode, prompt 93)
+
+### Added
+- **Demo mode.** `NEXT_PUBLIC_VIGIL_DEMO=1` runs any deployment on fictional data built into the app: no database, no AI or email calls, sign-in off, every form open but nothing saved, a bilingual "made-up data" banner on every page, and never indexed. With the flag unset nothing changes. Spec: `docs/build-process/93-demo-mode.md`.
+
 ## [Unreleased] — 2026-12-22 (Venezuela archive, prompt 92)
 
 ### Changed

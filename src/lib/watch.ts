@@ -2,6 +2,7 @@
 // Operator tool only: no UI, no user-facing surface. See watch.config.ts for
 // the watched regions and the trigger philosophy.
 
+import { DEMO_MODE } from '@/lib/demo/mode'
 import { Resend } from 'resend'
 import { CRISIS_CONFIG, getDataFeed } from '@/config/crisis.config'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -287,7 +288,7 @@ export async function runWatchScan(): Promise<ScanResult> {
 // ── Digest email ─────────────────────────────────────────────────────────────
 
 async function sendDigest(crossings: WatchCrossing[]): Promise<boolean> {
-  if (!process.env.RESEND_API_KEY) {
+  if (DEMO_MODE || !process.env.RESEND_API_KEY) {
     console.warn('[vigil-watch] RESEND_API_KEY not set — digest not sent:', crossings.length, 'crossings')
     return false
   }

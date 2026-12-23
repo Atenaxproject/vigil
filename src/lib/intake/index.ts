@@ -2,8 +2,11 @@
 // record readable and keeps data-rights paths open (removal, contact, flag,
 // feedback, claims). Only paths that create new public records close.
 import { CRISIS_CONFIG } from '@/config/crisis.config'
+import { DEMO_MODE } from '@/lib/demo/mode'
 
-export const INTAKE_OPEN: boolean = CRISIS_CONFIG.intake.open
+// Prompt 93: the demo keeps every form open so visitors can try them; nothing
+// they submit is stored.
+export const INTAKE_OPEN: boolean = DEMO_MODE || CRISIS_CONFIG.intake.open
 
 export const CLOSED_INTAKE_PATHS: ReadonlySet<string> = new Set([
   '/api/missing-persons/submit',

@@ -21,6 +21,8 @@ import { OfflineQueueProvider } from '@/components/providers/OfflineQueueProvide
 import { AccessibilityProvider } from '@/components/a11y/AccessibilityControls'
 import { DeploymentSuggestion } from '@/components/layout/DeploymentSuggestion'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
+import { DEMO_MODE } from '@/lib/demo/mode'
+import { DemoBanner } from '@/components/demo/DemoBanner'
 import { getAlertAftershockCount } from '@/lib/seismic'
 import './globals.css'
 
@@ -35,7 +37,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(CRISIS_CONFIG.siteUrl),
-  title: CRISIS_CONFIG.siteTitle,
+  title: DEMO_MODE ? `Demo · ${CRISIS_CONFIG.siteTitle}` : CRISIS_CONFIG.siteTitle,
+  // Prompt 93: made-up people must never reach search results.
+  ...(DEMO_MODE ? { robots: { index: false, follow: false } } : {}),
   description:
     'Plataforma humanitaria unificada. Personas desaparecidas, mapa de crisis, voluntarios y información verificada.',
   applicationName: 'Vigil',
@@ -105,6 +109,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body className="min-h-screen font-sans">
         <SkipToContent />
+        {DEMO_MODE ? <DemoBanner /> : null}
         <NextIntlClientProvider messages={messages}>
           <AccessibilityProvider>
           <ViewModeProvider>
