@@ -1,3 +1,4 @@
+import { DEMO_MODE } from '@/lib/demo/mode'
 import type { PublicMissingPerson } from '@/types/vigil.types'
 
 export interface DuplicateCandidate {
@@ -11,7 +12,7 @@ export async function findDuplicateCandidates(
   records: PublicMissingPerson[]
 ): Promise<DuplicateCandidate[]> {
   const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey || apiKey.startsWith('your_') || records.length < 2) {
+  if (DEMO_MODE || !apiKey || apiKey.startsWith('your_') || records.length < 2) {
     return []
   }
 

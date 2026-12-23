@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
 import { isAdminUser } from '@/lib/supabase/auth'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
+import { DEMO_MODE } from '@/lib/demo/mode'
 import { updateSession } from '@/lib/supabase/middleware'
 import { checkRateLimit } from '@/lib/security/rate-limit'
 import { INTAKE_CLOSED_MESSAGE, isIntakeBlocked } from '@/lib/intake'
@@ -64,6 +65,8 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   response.headers.set('X-XSS-Protection', '1; mode=block')
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)')
+  // Prompt 93: the demo's made-up records must never be indexed.
+  if (DEMO_MODE) response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   return response
 }
 
@@ -75,7 +78,7 @@ export async function middleware(request: NextRequest) {
   // never attempt a request against a placeholder host.
   let response = NextResponse.next({ request })
   let user: User | null = null
-  if (isSupabaseConfigured()) {
+  if (isSupabaseConfigured() && !DEMO_MODE) {
     const session = await updateSession(request)
     response = session.response
     user = session.user

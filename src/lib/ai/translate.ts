@@ -1,9 +1,10 @@
+import { DEMO_MODE } from '@/lib/demo/mode'
 export async function translateMissingPersonReport(
   text: string,
   targetLang: string
 ): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey || apiKey.startsWith('your_')) {
+  if (DEMO_MODE || !apiKey || apiKey.startsWith('your_')) {
     return text
   }
 

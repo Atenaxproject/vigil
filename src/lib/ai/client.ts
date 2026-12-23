@@ -1,9 +1,12 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { DEMO_MODE } from '@/lib/demo/mode'
 
 export const HAIKU_MODEL = 'claude-haiku-4-5-20251001'
 export const SONNET_MODEL = 'claude-sonnet-4-6'
 
 export function isAnthropicConfigured(): boolean {
+  // Prompt 93: the demo never calls a paid model.
+  if (DEMO_MODE) return false
   const key = process.env.ANTHROPIC_API_KEY
   return Boolean(key && !key.startsWith('your_'))
 }

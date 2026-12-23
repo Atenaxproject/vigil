@@ -1,3 +1,4 @@
+import { DEMO_MODE } from '@/lib/demo/mode'
 import type { PublicMissingPerson } from '@/types/vigil.types'
 
 export interface MatchSuggestion {
@@ -12,7 +13,7 @@ export async function suggestMatches(
   candidates: PublicMissingPerson[]
 ): Promise<MatchSuggestion[]> {
   const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey || apiKey.startsWith('your_') || candidates.length === 0) {
+  if (DEMO_MODE || !apiKey || apiKey.startsWith('your_') || candidates.length === 0) {
     return []
   }
 

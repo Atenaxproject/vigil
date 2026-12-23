@@ -1,3 +1,4 @@
+import { DEMO_MODE } from '@/lib/demo/mode'
 import { Resend } from 'resend'
 import { CRISIS_CONFIG } from '@/config/crisis.config'
 
@@ -11,7 +12,7 @@ function escapeHtml(text: string): string {
 
 /** True when outbound transactional email can be attempted. */
 export function isTransactionalEmailConfigured(): boolean {
-  return Boolean(process.env.RESEND_API_KEY)
+  return !DEMO_MODE && Boolean(process.env.RESEND_API_KEY)
 }
 
 function fromAddress(): string {
@@ -26,7 +27,7 @@ export async function notifyNewFeedback(feedback: {
   contact_email?: string
   page_context?: string
 }) {
-  if (!process.env.RESEND_API_KEY) return
+  if (DEMO_MODE || !process.env.RESEND_API_KEY) return
 
   const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -59,7 +60,7 @@ export async function notifyClaimLink(params: {
   claimUrl: string
   type: 'missing_person' | 'resource_exchange'
 }) {
-  if (!process.env.RESEND_API_KEY) return
+  if (DEMO_MODE || !process.env.RESEND_API_KEY) return
 
   const resend = new Resend(process.env.RESEND_API_KEY)
   const subject =
