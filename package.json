@@ -19,7 +19,7 @@
     "serialize-javascript": "^7.0.5",
     "postcss": "8.5.35",
     "brace-expansion": ">=5.0.8",
-    "minimatch": "^11.0.22",
+    "minimatch": "^11.0.31",
     "sharp": "0.35.5",
     "*": {
       "sharp": ">=0.35.2"
